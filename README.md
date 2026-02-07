@@ -1,50 +1,111 @@
-# Welcome to your Expo app 👋
+# Budget Keeper App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an app that helps you keep track of your monthly budget. The user can set their monthly budget percentages. For instance, they can set how many percent for rent, for tithe, for spending etc.
 
-## Get started
+## Features
 
-1. Install dependencies
+The application has three main screens:
 
-   ```bash
-   npm install
-   ```
+1. **Current Budget** - Where the current budget for the month lives
+2. **History** - History of all the previous calculated budgets
+3. **Settings** - Where the percentages are set. This can be changed at any time by the user
 
-2. Start the app
+## Technology Stack
 
-   ```bash
-   npx expo start
-   ```
+- **Framework**: [Expo](https://expo.dev/) - A framework for building React Native apps
+- **UI Framework**: React Native with [Tamagui](https://tamagui.dev/) for cross-platform components
+- **Navigation**: [Expo Router](https://expo.dev/routing) - File-based routing for React Native
+- **Language**: TypeScript
+- **Styling**: Tamagui components with theme support
+- **Runtime**: Supports iOS, Android, and Web platforms
 
-In the output, you'll find options to open the app in a
+## Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js (v18 or higher recommended)
+- npm or yarn
+- Expo CLI (will be installed as a dependency)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Installation
 
-## Get a fresh project
-
-When you're ready, run:
+1. Clone the repository:
 
 ```bash
-npm run reset-project
+git clone <repository-url>
+cd budget-keeper
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install dependencies:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Running the App
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Development Mode
 
-## Join the community
+Start the Expo development server:
 
-Join our community of developers creating universal apps.
+```bash
+npm start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This will display a menu where you can choose to run on:
+
+- **iOS**: Press `i` to open in iOS simulator
+- **Android**: Press `a` to open in Android emulator
+- **Web**: Press `w` to open in web browser
+
+### Platform-Specific Commands
+
+Run on iOS:
+
+```bash
+npm run ios
+```
+
+Run on Android:
+
+```bash
+npm run android
+```
+
+Run on Web:
+
+```bash
+npm run web
+```
+
+## Building
+
+To build the project for production, use the Expo build service. Refer to the [Expo documentation](https://docs.expo.dev/build/introduction/) for detailed instructions.
+
+## Linting
+
+Run the linter to check code quality:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+- `app/` - Main application screens and layouts
+  - `(tabs)/` - Tab-based navigation screens (index, allocate, history, settings)
+  - `_layout.tsx` - Root layout component
+  - `modal.tsx` - Modal screen
+- `components/` - Reusable React components
+  - `ui/` - UI components (collapsible, icons, etc.)
+- `constants/` - App constants (theme configuration)
+- `hooks/` - Custom React hooks
+- `assets/` - Images and other static assets
+- `scripts/` - Utility scripts
+
+## Development
+
+The app uses:
+
+- **Type Checking**: TypeScript for type safety
+- **Code Quality**: ESLint for linting
+- **Hot Reload**: Enabled by default with Expo for faster development
+- **Themes**: Automatic light/dark mode support via `useColorScheme` hook
